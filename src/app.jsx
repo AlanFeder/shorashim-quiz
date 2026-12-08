@@ -494,6 +494,7 @@ const { useState, useEffect } = React;
                                 <button
                                     key={week}
                                     onClick={() => toggleWeek(week)}
+                                    aria-pressed={selectedWeeks.includes(week)}
                                     className={`p-2 sm:p-3 rounded-lg border-2 text-sm sm:text-base transition-all ${
                                         selectedWeeks.includes(week)
                                             ? 'border-blue-500 bg-blue-50 text-blue-700 font-semibold shadow-sm'
@@ -542,14 +543,16 @@ const { useState, useEffect } = React;
 
                             <div className="flex-grow flex flex-col items-center justify-center p-8 text-center bg-gray-50">
                                 <div className="text-gray-400 text-sm font-uppercase tracking-wider mb-2">Hebrew Shoresh</div>
-                                <h2 className="text-6xl font-bold text-gray-800 font-serif mb-6" dir="rtl">{currentQ.shoresh}</h2>
+                                <h2 className="text-6xl font-bold text-gray-800 font-serif mb-6" lang="he" dir="rtl">{currentQ.shoresh}</h2>
                             </div>
 
                             <div className="p-8 bg-white">
                                 {!feedback ? (
                                     <form onSubmit={handleSubmit}>
-                                        <label className="block text-sm font-medium text-gray-700 mb-2">English Translation</label>
+                                        <label htmlFor="quiz-answer" className="block text-sm font-medium text-gray-700 mb-2">English Translation</label>
                                         <input
+                                            id="quiz-answer"
+                                            aria-describedby="quiz-answer-tip"
                                             type="text"
                                             autoFocus
                                             value={userAnswer}
@@ -558,7 +561,7 @@ const { useState, useEffect } = React;
                                             placeholder="Type answer here..."
                                         />
                                         <button type="submit" className="w-full mt-4 bg-gray-900 text-white font-bold py-3 rounded-xl hover:bg-gray-800 transition-colors">Submit</button>
-                                        <div className="text-xs text-gray-400 mt-3 text-center">Tip: Use commas if multiple meanings are required.</div>
+                                        <div id="quiz-answer-tip" className="text-xs text-gray-400 mt-3 text-center">Tip: Use commas if multiple meanings are required.</div>
                                     </form>
                                 ) : (
                                     <div className="animate-in fade-in slide-in-from-bottom-4 duration-300">
@@ -615,7 +618,7 @@ const { useState, useEffect } = React;
                                         <div key={idx} className="bg-white p-5 rounded-xl shadow-sm border-l-4 border-red-500 flex flex-col sm:flex-row gap-4 justify-between items-center sm:items-start text-center sm:text-left">
                                             <div className="flex flex-col items-center sm:items-start min-w-[100px]">
                                                 <span className="text-xs font-bold text-gray-400 uppercase tracking-wide mb-1">List {attempt.list}</span>
-                                                <span className="text-3xl font-serif font-bold text-gray-800 mb-2 sm:mb-0" dir="rtl">{attempt.shoresh}</span>
+                                                <span className="text-3xl font-serif font-bold text-gray-800 mb-2 sm:mb-0" lang="he" dir="rtl">{attempt.shoresh}</span>
                                             </div>
                                             <div className="flex-grow flex flex-col gap-2 w-full sm:w-auto">
                                                 <div className="bg-red-50 p-3 rounded-lg w-full">
